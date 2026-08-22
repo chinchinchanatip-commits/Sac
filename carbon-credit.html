@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAC — ขยะวันนี้ คือรายได้พรุ่งนี้</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700;800&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F7F1;
+    --panel:#FFFFFF;
+    --pine:#1F5D4E;
+    --pine-dark:#123A30;
+    --gold:#C89B3C;
+    --gold-dark:#9C7A2B;
+    --sky:#2F7A9E;
+    --ink:#16211D;
+    --ink-soft:#4C5850;
+    --line:#DCE3D8;
+    --led:#8FF7C4;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Sans Thai', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.num{font-family:'Kanit',sans-serif;}
+  .mono{font-family:'Space Mono',monospace;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  .wrap{max-width:520px;margin:0 auto;padding:0 20px;}
+
+  /* Header */
+  header.top{
+    background:var(--pine-dark);
+    color:#fff;
+    padding:16px 0;
+  }
+  .top-inner{display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Kanit',sans-serif;font-weight:700;font-size:18px;letter-spacing:.02em;}
+  .brand-mark{
+    width:34px;height:34px;border-radius:9px;
+    background:linear-gradient(155deg,var(--gold) 0%, var(--sky) 100%);
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;
+  }
+  .top-tag{font-size:12px;color:#B9CFC7;font-weight:400;}
+
+  /* Hero */
+  .hero{
+    background:radial-gradient(120% 140% at 20% -10%, #2C7562 0%, var(--pine-dark) 55%, #0E2B23 100%);
+    color:#fff;
+    padding:40px 0 34px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; right:-60px; top:-40px;
+    width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle, rgba(200,155,60,.35), transparent 70%);
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12px;font-weight:600;letter-spacing:.06em;
+    color:var(--led);
+    background:rgba(143,247,196,.1);
+    border:1px solid rgba(143,247,196,.35);
+    padding:5px 10px;border-radius:100px;
+    margin-bottom:16px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--led);box-shadow:0 0 8px var(--led);}
+  h1.headline{
+    font-size:30px;font-weight:800;line-height:1.28;margin:0 0 14px;
+    letter-spacing:-.01em;
+  }
+  h1.headline .accent{color:var(--gold);}
+  .hero p.sub{
+    color:#CFE0D8; font-size:15px; margin:0 0 22px; max-width:40ch;
+  }
+  .hero-stats{display:flex;gap:10px;position:relative;z-index:1;}
+  .hstat{
+    flex:1; background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:14px; padding:12px 10px;
+    backdrop-filter:blur(2px);
+  }
+  .hstat .v{font-size:20px;font-weight:700;color:#fff;}
+  .hstat .l{font-size:11px;color:#AFC8BF;margin-top:2px;}
+
+  /* Sections */
+  section{padding:32px 0;}
+  section.tight{padding:24px 0;}
+  .section-head{margin-bottom:16px;}
+  .kicker{font-size:12px;font-weight:700;color:var(--pine);letter-spacing:.06em;text-transform:uppercase;}
+  h2.title{font-size:21px;font-weight:700;margin:4px 0 6px;}
+  .desc{color:var(--ink-soft);font-size:14px;}
+
+  /* Scale card — signature element */
+  .scale{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:22px 20px 20px;
+    box-shadow:0 18px 40px -22px rgba(18,58,48,.35);
+  }
+  .scale-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .scale-label{font-size:13px;font-weight:600;color:var(--ink-soft);}
+  .scale-brand{font-size:11px;color:#9AA79E;font-family:'Space Mono',monospace;}
+
+  .led-screen{
+    background:#0E2019;
+    border-radius:14px;
+    padding:22px 16px;
+    display:flex;flex-direction:column;align-items:center;
+    box-shadow:inset 0 2px 10px rgba(0,0,0,.5);
+    margin-bottom:16px;
+  }
+  .led-value{
+    font-family:'Space Mono',monospace;
+    font-size:44px;font-weight:700;
+    color:var(--led);
+    text-shadow:0 0 14px rgba(143,247,196,.55);
+    letter-spacing:.02em;
+    display:flex;align-items:baseline;gap:6px;
+  }
+  .led-unit{font-size:16px;color:#5FA983;}
+  .led-caption{font-size:11px;color:#6B8479;margin-top:6px;letter-spacing:.05em;}
+
+  .weight-controls{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .stepper-btn{
+    width:44px;height:44px;border-radius:12px;border:1px solid var(--line);
+    background:#F7FAF6;font-size:20px;font-weight:700;color:var(--pine);
+    cursor:pointer;
+  }
+  .stepper-btn:active{background:#E9F1E6;}
+  input#weightInput{
+    flex:1;text-align:center;font-family:'Space Mono',monospace;
+    font-size:18px;font-weight:700;color:var(--ink);
+    border:1px solid var(--line);border-radius:12px;padding:11px 8px;
+    -moz-appearance:textfield;
+  }
+  input#weightInput::-webkit-outer-spin-button,
+  input#weightInput::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+
+  /* Waste type picker */
+  .type-label{font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:4px;display:block;}
+  .type-hint{font-size:11px;color:#9AA79E;margin-bottom:8px;}
+  .type-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;}
+  .type-card{
+    position:relative;
+    border:1.5px solid var(--line);border-radius:14px;
+    background:#F9FBF8;padding:10px 5px 9px;text-align:center;
+    cursor:pointer;transition:border-color .15s ease, background .15s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .type-card .ic{font-size:20px;}
+  .type-card .nm{font-size:10.5px;font-weight:700;color:var(--ink);margin-top:4px;line-height:1.25;min-height:26px;}
+  .type-card .md{font-size:9px;color:var(--ink-soft);margin-top:2px;line-height:1.3;}
+  .type-card.active{border-color:var(--pine);background:#EAF3E8;}
+  .type-card.active .md{color:var(--pine);font-weight:600;}
+  .type-card .chk{
+    position:absolute;top:5px;right:5px;width:16px;height:16px;border-radius:5px;
+    border:1.5px solid var(--line);background:#fff;font-size:11px;
+    display:flex;align-items:center;justify-content:center;color:#fff;
+  }
+  .type-card.active .chk{background:var(--pine);border-color:var(--pine);}
+
+  .row-2{display:flex;gap:10px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:none;border-radius:13px;padding:13px 16px;
+    font-family:'IBM Plex Sans Thai',sans-serif;font-weight:600;font-size:14.5px;
+    cursor:pointer;transition:transform .12s ease, filter .12s ease;
+  }
+  .btn:active{transform:scale(.98);}
+  .btn-primary{background:var(--gold);color:#2A1E05;flex:1;}
+  .btn-primary:hover{filter:brightness(1.06);}
+  .btn-ghost{background:#F1F5EF;color:var(--pine-dark);border:1px solid var(--line);flex:1;}
+  .btn-block{width:100%;margin-top:10px;}
+  .btn[disabled]{opacity:.55;cursor:default;}
+
+  #photoInput{display:none;}
+  .ocr-status{font-size:12.5px;color:var(--sky);margin-top:8px;min-height:16px;}
+  .ocr-status.err{color:#B4472F;}
+
+  /* API key drawer */
+  .keybox{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px;}
+  .keybox summary{font-size:12.5px;color:#8C9A93;cursor:pointer;list-style:none;}
+  .keybox summary::-webkit-details-marker{display:none;}
+  .keybox summary::before{content:"⚙ ";}
+  .keybox input{
+    width:100%;margin-top:8px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);
+    font-size:13px;font-family:'Space Mono',monospace;
+  }
+  .keybox p{font-size:11.5px;color:#8C9A93;margin:6px 0 0;}
+
+  /* Result panel */
+  .result{
+    display:none;
+    margin-top:18px;
+    background:linear-gradient(160deg,#F4ECD9 0%, #FBF7EE 100%);
+    border:1px solid #E9D9B0;
+    border-radius:18px;
+    padding:18px;
+  }
+  .result.show{display:block;}
+  .result-top{display:flex;align-items:baseline;justify-content:space-between;}
+  .result-label{font-size:12.5px;color:var(--gold-dark);font-weight:600;}
+  .result-baht{font-size:32px;font-weight:800;color:#5B4413;font-family:'Kanit',sans-serif;}
+  .result-sub{font-size:12.5px;color:#8A7440;margin-top:2px;}
+
+  details.accordion{margin-top:14px;border-top:1px solid #E9D9B0;padding-top:10px;}
+  details.accordion summary{
+    cursor:pointer;font-size:13px;font-weight:600;color:var(--pine-dark);
+    list-style:none;display:flex;align-items:center;gap:6px;
+  }
+  details.accordion summary::-webkit-details-marker{display:none;}
+  details.accordion summary::after{content:"+";margin-left:auto;font-size:16px;color:#8A7440;}
+  details.accordion[open] summary::after{content:"–";}
+  .calc-steps{font-size:12.5px;color:#5B4413;margin-top:10px;padding-left:2px;}
+  .calc-steps div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dotted #E4D5AC;}
+  .calc-steps div:last-child{border-bottom:none;font-weight:700;}
+
+  .fert-badge{
+    margin-top:12px;display:flex;align-items:center;gap:10px;
+    background:#EEF4EC;border:1px solid var(--line);border-radius:12px;
+    padding:9px 12px;
+  }
+  .fert-badge .ic{font-size:20px;}
+  .fert-badge .tx{font-size:11.5px;color:var(--pine-dark);line-height:1.4;}
+  .fert-badge .tx b{font-weight:700;}
+
+  /* Dashboard */
+  .dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .dash-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:14px 10px;text-align:center;
+  }
+  .dash-card .v{font-size:19px;font-weight:700;color:var(--pine-dark);}
+  .dash-card .v small{font-size:11px;font-weight:500;color:var(--ink-soft);}
+  .dash-card .l{font-size:10.5px;color:var(--ink-soft);margin-top:4px;}
+
+  .timeline{margin-top:16px;}
+  .tl-item{
+    display:flex;align-items:center;gap:12px;
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;padding:11px 14px;margin-bottom:8px;
+  }
+  .tl-dot{width:8px;height:8px;border-radius:50%;background:var(--sky);flex-shrink:0;}
+  .tl-main{flex:1;}
+  .tl-w{font-size:13.5px;font-weight:600;}
+  .tl-t{font-size:11px;color:var(--ink-soft);}
+  .tl-baht{font-size:13.5px;font-weight:700;color:var(--gold-dark);font-family:'Space Mono',monospace;}
+  .empty-tl{
+    text-align:center;color:#9AA79E;font-size:13px;
+    border:1px dashed var(--line);border-radius:14px;padding:22px 14px;
+  }
+
+  /* Trust */
+  .trust{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;}
+  .trust-badges{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px;}
+  .badge{
+    font-size:11.5px;font-weight:600;color:var(--pine-dark);
+    background:#EEF4EC;border:1px solid var(--line);
+    padding:6px 10px;border-radius:100px;
+  }
+  .trust p{font-size:12.5px;color:var(--ink-soft);margin:0;}
+
+  /* CTA */
+  .cta{
+    background:var(--pine-dark);color:#fff;border-radius:20px;padding:26px 20px;text-align:center;
+  }
+  .cta h3{font-family:'Kanit',sans-serif;font-size:19px;margin:0 0 6px;}
+  .cta p{font-size:13px;color:#B9CFC7;margin:0 0 16px;}
+  .btn-cta{background:var(--led);color:#0E2019;width:100%;}
+
+  footer{padding:24px 0 40px;text-align:center;font-size:11.5px;color:#96A69D;}
+
+  /* Account / login */
+  .top-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .account-chip{
+    display:flex;align-items:center;gap:8px;font-size:12px;color:#CFE0D8;
+  }
+  .account-chip .av{
+    width:24px;height:24px;border-radius:50%;
+    background:linear-gradient(155deg,var(--gold) 0%, var(--sky) 100%);
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:700;color:#12291F;flex-shrink:0;
+  }
+  .account-chip button{
+    background:none;border:1px solid rgba(255,255,255,.25);color:#CFE0D8;
+    font-size:11px;padding:4px 9px;border-radius:100px;cursor:pointer;
+    font-family:'IBM Plex Sans Thai',sans-serif;
+  }
+
+  #appContent{display:none;}
+
+  .login-wrap{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    padding:24px 20px;
+    background:radial-gradient(120% 140% at 20% -10%, #2C7562 0%, var(--pine-dark) 55%, #0E2B23 100%);
+  }
+  .login-card{
+    width:100%;max-width:380px;background:var(--panel);border-radius:22px;
+    padding:28px 24px;box-shadow:0 24px 60px -20px rgba(0,0,0,.5);
+  }
+  .login-mark{
+    width:48px;height:48px;border-radius:14px;margin:0 auto 16px;
+    background:linear-gradient(155deg,var(--gold) 0%, var(--sky) 100%);
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+  }
+  .login-card h2{font-size:19px;text-align:center;margin:0 0 4px;}
+  .login-card p.desc-l{font-size:13px;color:var(--ink-soft);text-align:center;margin:0 0 20px;}
+  .login-card label{font-size:12.5px;font-weight:600;color:var(--ink-soft);}
+  .login-card input{
+    width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;
+    border:1px solid var(--line);font-size:15px;font-family:'IBM Plex Sans Thai',sans-serif;
+  }
+  .login-card .btn{width:100%;margin-top:14px;}
+  .login-note{font-size:11px;color:#9AA79E;text-align:center;margin-top:14px;line-height:1.5;}
+  .login-status{font-size:12px;color:var(--sky);text-align:center;margin-top:10px;min-height:16px;}
+  .login-status.err{color:#B4472F;}
+
+  @media (min-width:560px){
+    .wrap{max-width:560px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="login-wrap" id="loginScreen">
+  <div class="login-card">
+    <div class="login-mark">♻︎</div>
+    <h2>เข้าสู่บัญชี SAC ของคุณ</h2>
+    <p class="desc-l">ใช้เก็บประวัติการชั่งขยะของคุณไว้ เปิดใช้งานครั้งหน้าก็เห็นข้อมูลเดิม</p>
+    <label for="accountInput">ชื่อ หรือ เบอร์โทร</label>
+    <input id="accountInput" type="text" placeholder="เช่น แม่ค้าส้มตำ / 0812345678" autocomplete="off">
+    <button class="btn btn-primary" id="loginBtn" type="button" style="justify-content:center;">เข้าใช้งาน</button>
+    <div class="login-status" id="loginStatus"></div>
+    <p class="login-note">ไม่ต้องตั้งรหัสผ่าน — พิมพ์ชื่อเดิมทุกครั้งเพื่อดูประวัติของคุณ</p>
+  </div>
+</div>
+
+<div id="appContent">
+
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <div class="brand-mark">♻︎</div>
+      SAC
+    </div>
+    <div class="account-chip" id="accountChip">
+      <div class="av" id="accountAv">?</div>
+      <span id="accountLabel">—</span>
+      <button type="button" id="switchAccountBtn">เปลี่ยนบัญชี</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span> ชั่งขยะ รับรายได้ทันที</span>
+    <h1 class="headline">ขยะที่ชั่งวันนี้<br><span class="accent">คือเงินในกระเป๋าพรุ่งนี้</span></h1>
+    <p class="sub">เศษผัก เศษอาหาร ที่ทิ้งอยู่แล้วทุกวัน เอาเข้าเครื่อง SAC แล้วแปลงเป็นทั้งปุ๋ยและรายได้พิเศษ ไม่ต้องรู้เรื่องเทคนิคอะไรเลย</p>
+    <div class="hero-stats" id="heroStats">
+      <div class="hstat"><div class="v" id="hsWeight">0 กก.</div><div class="l">ขยะสะสม</div></div>
+      <div class="hstat"><div class="v" id="hsBaht">0 ฿</div><div class="l">รายได้ประเมิน</div></div>
+      <div class="hstat"><div class="v" id="hsCount">0</div><div class="l">ครั้งที่ชั่ง</div></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">ขั้นตอนที่ 1</div>
+      <h2 class="title">ชั่งขยะของคุณ</h2>
+      <p class="desc">พิมพ์น้ำหนัก หรือถ่ายรูปหน้าจอตาชั่ง แล้วให้ระบบอ่านให้อัตโนมัติ</p>
+    </div>
+
+    <div class="scale">
+      <div class="scale-top">
+        <span class="scale-label">ตาชั่งดิจิทัล SAC</span>
+        <span class="scale-brand mono">MODEL SAC-01</span>
+      </div>
+
+      <div class="led-screen">
+        <div class="led-value"><span id="ledNum">0.0</span><span class="led-unit">กก.</span></div>
+        <div class="led-caption" id="ledCaption">พร้อมชั่ง</div>
+      </div>
+
+      <span class="type-label">เศษอาหารของคุณมีอะไรบ้าง?</span>
+      <div class="type-hint">เลือกได้มากกว่า 1 ประเภท ตามที่ปนกันอยู่จริง</div>
+      <div class="type-grid" id="typeGrid">
+        <div class="type-card" data-type="veg">
+          <div class="chk">✓</div>
+          <div class="ic">🥬</div>
+          <div class="nm">เศษผัก</div>
+          <div class="md">EF 0.41 · ชื้น ~85%</div>
+        </div>
+        <div class="type-card" data-type="fruit">
+          <div class="chk">✓</div>
+          <div class="ic">🍍</div>
+          <div class="nm">เศษผลไม้</div>
+          <div class="md">EF 0.38 · ชื้น ~80%</div>
+        </div>
+        <div class="type-card" data-type="meat">
+          <div class="chk">✓</div>
+          <div class="ic">🐟</div>
+          <div class="nm">เศษเนื้อ/ปลา</div>
+          <div class="md">EF 0.62 · ชื้น ~72%</div>
+        </div>
+        <div class="type-card" data-type="bone">
+          <div class="chk">✓</div>
+          <div class="ic">🦴</div>
+          <div class="nm">ก้างปลา/กระดูก</div>
+          <div class="md">EF 0.28 · ชื้น ~60%</div>
+        </div>
+        <div class="type-card" data-type="shell">
+          <div class="chk">✓</div>
+          <div class="ic">🦐</div>
+          <div class="nm">เปลือกหอย/กุ้ง</div>
+          <div class="md">EF 0.22 · ชื้น ~65%</div>
+        </div>
+        <div class="type-card" data-type="flower">
+          <div class="chk">✓</div>
+          <div class="ic">🌸</div>
+          <div class="nm">ดอกไม้/ใบไม้</div>
+          <div class="md">EF 0.45 · ชื้น ~78%</div>
+        </div>
+        <div class="type-card" data-type="grain">
+          <div class="chk">✓</div>
+          <div class="ic">🌾</div>
+          <div class="nm">เศษธัญพืช</div>
+          <div class="md">EF 0.5 · ชื้น ~14%</div>
+        </div>
+        <div class="type-card active" data-type="mixed">
+          <div class="chk">✓</div>
+          <div class="ic">♻️</div>
+          <div class="nm">ขยะผสมรวม</div>
+          <div class="md">EF 0.43 · ชื้น ~75%</div>
+        </div>
+      </div>
+
+      <div class="weight-controls">
+        <button class="stepper-btn" id="minusBtn" type="button">−</button>
+        <input id="weightInput" type="number" inputmode="decimal" min="0" step="0.1" placeholder="0.0" value="0">
+        <button class="stepper-btn" id="plusBtn" type="button">+</button>
+      </div>
+
+      <div class="row-2">
+        <button class="btn btn-ghost" id="photoBtn" type="button">📷 ถ่ายรูปตาชั่ง</button>
+        <button class="btn btn-primary" id="weighBtn" type="button">ชั่งเลย</button>
+      </div>
+      <input type="file" id="photoInput" accept="image/*" capture="environment">
+      <div class="ocr-status" id="ocrStatus"></div>
+
+      <details class="keybox">
+        <summary>ตั้งค่าการอ่านรูปภาพ (Gemini API key)</summary>
+        <input type="password" id="apiKeyInput" placeholder="วาง Gemini API key ที่นี่ (ไม่ถูกบันทึกไว้)">
+        <p>ใช้สำหรับอ่านตัวเลขจากรูปตาชั่งอัตโนมัติเท่านั้น ใส่ไว้ในเครื่องคุณระหว่างใช้งานนี้ครั้งเดียว ไม่ถูกส่งไปเก็บที่ไหน</p>
+      </details>
+
+      <div class="result" id="resultPanel">
+        <div class="result-top">
+          <div>
+            <div class="result-label">รายได้ประเมินจากครั้งนี้</div>
+            <div class="result-baht"><span id="resultBaht">0</span> ฿</div>
+            <div class="result-sub" id="resultSub">จากขยะ 0 กก.</div>
+          </div>
+        </div>
+        <div class="fert-badge" id="fertBadge"></div>
+        <details class="accordion">
+          <summary>ดูวิธีคำนวณ</summary>
+          <div class="calc-steps" id="calcSteps"></div>
+        </details>
+      </div>
+
+      <button class="btn btn-ghost btn-block" id="addBtn" style="display:none;">✅ บันทึกเข้าประวัติ</button>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">ภาพรวม</div>
+      <h2 class="title">ยอดสะสมของคุณ</h2>
+    </div>
+    <div class="dash-grid">
+      <div class="dash-card">
+        <div class="v" id="dashWeight">0<small> กก.</small></div>
+        <div class="l">ขยะทั้งหมด</div>
+      </div>
+      <div class="dash-card">
+        <div class="v" id="dashCO2">0<small> กก.CO₂e</small></div>
+        <div class="l">ลดโลกร้อนได้</div>
+      </div>
+      <div class="dash-card">
+        <div class="v" id="dashBaht">0<small> ฿</small></div>
+        <div class="l">รายได้ประเมิน</div>
+      </div>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <div class="empty-tl">ยังไม่มีประวัติการชั่ง — เริ่มชั่งขยะครั้งแรกได้เลย</div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="trust">
+      <div class="kicker">เชื่อถือได้</div>
+      <h2 class="title" style="font-size:17px;">อ้างอิงมาตรฐานสากลและของไทย</h2>
+      <div class="trust-badges">
+        <span class="badge">TGO T-VER</span>
+        <span class="badge">ตลาดคาร์บอนภาคสมัครใจไทย (VCM)</span>
+        <span class="badge">IPCC AR6</span>
+      </div>
+      <p>ตัวเลขที่คุณเห็นคำนวณจากวิธีของ IPCC ที่ใช้ทั่วโลก และอ้างอิงราคาตลาดคาร์บอนภาคสมัครใจของไทยที่ประเมินโดยหน่วยงาน TGO เพื่อให้มูลค่าที่แสดงใกล้เคียงราคาซื้อขายจริงที่สุด</p>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="cta">
+      <h3>อยากรู้ว่าปุ๋ยสูตรไหนเหมาะกับพืชของคุณ?</h3>
+      <p>ดูโหมดปุ๋ย A / B / C ของเครื่อง SAC และวิธีเลือกใช้งาน</p>
+      <button class="btn btn-cta" type="button" onclick="alert('ลิงก์ไปหน้าเครื่องปุ๋ย SAC (เชื่อมกับหน้าอื่นของแพลตฟอร์มจริงได้ภายหลัง)')">ไปหน้าเครื่องปุ๋ย SAC →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © SAC Smart Automatic Composter — Carbon Credit Layer<br>ตัวเลขในหน้านี้เป็นการประเมิน ไม่ใช่เครดิตที่ขึ้นทะเบียนแล้ว
+</footer>
+
+</div><!-- /#appContent -->
+
+<script>
+(function(){
+  // ---- constants ----
+  const KG_PER_TON = 1000;
+  const PRICE_LOW = 200, PRICE_HIGH = 500, PRICE_MID = 350; // THB per tCO2e, Thai VCM range
+
+  // ---- food waste categories (Emission Factor = tCO2e per ton of that waste type, IPCC-based estimate) ----
+  const WASTE_TYPES = {
+    veg:    { icon:'🥬', name:'เศษผัก',           ef:0.41, moisture:85, mode:'A' },
+    fruit:  { icon:'🍍', name:'เศษผลไม้',         ef:0.38, moisture:80, mode:'C' },
+    meat:   { icon:'🐟', name:'เศษเนื้อ/ปลา',      ef:0.62, moisture:72, mode:'A' },
+    bone:   { icon:'🦴', name:'ก้างปลา/กระดูก',    ef:0.28, moisture:60, mode:'B' },
+    shell:  { icon:'🦐', name:'เปลือกหอย/กุ้ง',    ef:0.22, moisture:65, mode:'B' },
+    flower: { icon:'🌸', name:'ดอกไม้/ใบไม้',      ef:0.45, moisture:78, mode:'A' },
+    grain:  { icon:'🌾', name:'เศษธัญพืช',         ef:0.5,  moisture:14, mode:'B' },
+    mixed:  { icon:'♻️', name:'ขยะผสมรวม',        ef:0.43, moisture:75, mode:'B' },
+  };
+  const MODE_NAME = { A:'สูตร A (เร่งไนโตรเจน)', B:'สูตร B (สมดุล)', C:'สูตร C (เร่งโพแทสเซียม)' };
+  let selectedTypes = new Set(['mixed']);
+
+  function blendedEF(){
+    const keys = [...selectedTypes];
+    if (keys.length === 0) return WASTE_TYPES.mixed.ef;
+    const sum = keys.reduce((s,k) => s + WASTE_TYPES[k].ef, 0);
+    return sum / keys.length;
+  }
+  function selectedModes(){
+    const modes = new Set([...selectedTypes].map(k => WASTE_TYPES[k].mode));
+    return [...modes];
+  }
+
+  // ---- account state ----
+  let currentAccount = null; // {id, label}
+  let entries = [];
+  let pendingWeight = 0;
+
+  const loginScreen = document.getElementById('loginScreen');
+  const appContent = document.getElementById('appContent');
+  const accountInput = document.getElementById('accountInput');
+  const loginBtn = document.getElementById('loginBtn');
+  const loginStatus = document.getElementById('loginStatus');
+  const accountLabel = document.getElementById('accountLabel');
+  const accountAv = document.getElementById('accountAv');
+  const switchAccountBtn = document.getElementById('switchAccountBtn');
+
+  function slugifyAccount(raw){
+    return raw.trim().replace(/[\s/\\'"]+/g, '_').slice(0, 80);
+  }
+  function storageKey(id){
+    return `sac_entries_${id}`;
+  }
+
+  async function loadAccountEntries(id){
+    try{
+      const res = await window.storage.get(storageKey(id));
+      const parsed = res && res.value ? JSON.parse(res.value) : [];
+      return parsed.map(e => ({...e, time: new Date(e.time)}));
+    }catch(err){
+      return []; // key doesn't exist yet — new account
+    }
+  }
+
+  async function saveAccountEntries(){
+    if (!currentAccount) return;
+    try{
+      await window.storage.set(storageKey(currentAccount.id), JSON.stringify(entries));
+    }catch(err){
+      console.error('บันทึกประวัติไม่สำเร็จ', err);
+    }
+  }
+
+  async function loginAs(rawName){
+    const id = slugifyAccount(rawName);
+    if (!id){
+      loginStatus.textContent = 'กรุณาใส่ชื่อหรือเบอร์โทร';
+      loginStatus.classList.add('err');
+      return;
+    }
+    loginStatus.classList.remove('err');
+    loginStatus.textContent = 'กำลังโหลดประวัติของคุณ...';
+    loginBtn.disabled = true;
+
+    entries = await loadAccountEntries(id);
+    currentAccount = { id, label: rawName.trim() };
+
+    accountLabel.textContent = currentAccount.label;
+    accountAv.textContent = currentAccount.label.slice(0, 1).toUpperCase();
+    loginScreen.style.display = 'none';
+    appContent.style.display = 'block';
+    loginBtn.disabled = false;
+
+    syncLed();
+    renderDashboard();
+    renderTimeline();
+  }
+
+  loginBtn.addEventListener('click', () => loginAs(accountInput.value));
+  accountInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') loginAs(accountInput.value);
+  });
+  switchAccountBtn.addEventListener('click', () => {
+    currentAccount = null;
+    entries = [];
+    accountInput.value = '';
+    loginStatus.textContent = '';
+    appContent.style.display = 'none';
+    loginScreen.style.display = 'flex';
+    resultPanel.classList.remove('show');
+    addBtn.style.display = 'none';
+  });
+
+  const weightInput = document.getElementById('weightInput');
+  const ledNum = document.getElementById('ledNum');
+  const ledCaption = document.getElementById('ledCaption');
+  const minusBtn = document.getElementById('minusBtn');
+  const plusBtn = document.getElementById('plusBtn');
+  const weighBtn = document.getElementById('weighBtn');
+  const addBtn = document.getElementById('addBtn');
+  const resultPanel = document.getElementById('resultPanel');
+  const resultBaht = document.getElementById('resultBaht');
+  const resultSub = document.getElementById('resultSub');
+  const calcSteps = document.getElementById('calcSteps');
+  const photoBtn = document.getElementById('photoBtn');
+  const photoInput = document.getElementById('photoInput');
+  const ocrStatus = document.getElementById('ocrStatus');
+  const apiKeyInput = document.getElementById('apiKeyInput');
+  const typeGrid = document.getElementById('typeGrid');
+  const fertBadge = document.getElementById('fertBadge');
+
+  typeGrid.addEventListener('click', (e) => {
+    const card = e.target.closest('.type-card');
+    if (!card) return;
+    const key = card.dataset.type;
+    if (selectedTypes.has(key)){
+      selectedTypes.delete(key);
+    } else {
+      selectedTypes.add(key);
+    }
+    if (selectedTypes.size === 0){
+      selectedTypes.add('mixed'); // never leave empty
+    }
+    typeGrid.querySelectorAll('.type-card').forEach(c => {
+      c.classList.toggle('active', selectedTypes.has(c.dataset.type));
+    });
+  });
+
+  function fmt(n, d=0){
+    return Number(n).toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d});
+  }
+
+  function syncLed(){
+    const w = parseFloat(weightInput.value) || 0;
+    ledNum.textContent = w.toFixed(1);
+    ledCaption.textContent = w > 0 ? 'พร้อมกดชั่งเลย' : 'พร้อมชั่ง';
+  }
+  weightInput.addEventListener('input', syncLed);
+
+  minusBtn.addEventListener('click', () => {
+    const w = Math.max(0, (parseFloat(weightInput.value)||0) - 0.5);
+    weightInput.value = w.toFixed(1);
+    syncLed();
+  });
+  plusBtn.addEventListener('click', () => {
+    const w = (parseFloat(weightInput.value)||0) + 0.5;
+    weightInput.value = w.toFixed(1);
+    syncLed();
+  });
+
+  function calcFor(weightKg){
+    const tons = weightKg / KG_PER_TON;
+    const ef = blendedEF();
+    const tco2e = tons * ef;
+    const kgco2e = tco2e * 1000;
+    const bahtMid = tco2e * PRICE_MID;
+    const bahtLow = tco2e * PRICE_LOW;
+    const bahtHigh = tco2e * PRICE_HIGH;
+    return {weightKg, tons, ef, tco2e, kgco2e, bahtMid, bahtLow, bahtHigh};
+  }
+
+  weighBtn.addEventListener('click', () => {
+    const w = parseFloat(weightInput.value) || 0;
+    if (w <= 0){
+      ledCaption.textContent = 'กรุณาใส่น้ำหนักก่อนชั่ง';
+      return;
+    }
+    pendingWeight = w;
+    const c = calcFor(w);
+    const comp = [...selectedTypes].map(k => WASTE_TYPES[k]);
+    const compIcons = comp.map(t => t.icon).join(' ');
+    const modes = selectedModes().map(m => MODE_NAME[m]).join(', ');
+    resultBaht.textContent = fmt(c.bahtMid, 0);
+    resultSub.textContent = `จากขยะ ${fmt(w,1)} กก.`;
+    fertBadge.innerHTML = `
+      <div class="ic">${compIcons}</div>
+      <div class="tx">องค์ประกอบขยะนี้เหมาะทำ <b>${modes}</b></div>
+    `;
+    calcSteps.innerHTML = `
+      <div><span>ประเภทที่เลือก</span><span>${comp.map(t=>t.name).join(', ')}</span></div>
+      <div><span>ค่า EF เฉลี่ยที่ใช้</span><span>${fmt(c.ef,3)} tCO₂e/ตัน</span></div>
+      <div><span>น้ำหนักขยะ</span><span>${fmt(w,1)} กก. (${fmt(c.tons,4)} ตัน)</span></div>
+      <div><span>ค่าคาร์บอนที่ลดได้ (วิธี IPCC)</span><span>${fmt(c.kgco2e,2)} กก. CO₂e</span></div>
+      <div><span>ช่วงราคาตลาดคาร์บอนไทย</span><span>${fmt(c.bahtLow,0)}–${fmt(c.bahtHigh,0)} ฿</span></div>
+      <div><span>มูลค่าประเมิน (เฉลี่ย)</span><span>${fmt(c.bahtMid,0)} ฿</span></div>
+    `;
+    resultPanel.classList.add('show');
+    addBtn.style.display = 'flex';
+    ledCaption.textContent = 'ชั่งเสร็จแล้ว — กดบันทึกเพื่อเก็บประวัติ';
+  });
+
+  addBtn.addEventListener('click', () => {
+    if (pendingWeight <= 0) return;
+    const c = calcFor(pendingWeight);
+    entries.unshift({...c, time: new Date(), types: [...selectedTypes]});
+    renderDashboard();
+    renderTimeline();
+    saveAccountEntries();
+    // reset for next weigh
+    resultPanel.classList.remove('show');
+    addBtn.style.display = 'none';
+    weightInput.value = '0';
+    pendingWeight = 0;
+    syncLed();
+    ledCaption.textContent = 'บันทึกแล้ว — ชั่งครั้งต่อไปได้เลย';
+  });
+
+  function renderDashboard(){
+    const totalKg = entries.reduce((s,e)=>s+e.weightKg,0);
+    const totalKgCO2 = entries.reduce((s,e)=>s+e.kgco2e,0);
+    const totalBaht = entries.reduce((s,e)=>s+e.bahtMid,0);
+    document.getElementById('dashWeight').innerHTML = `${fmt(totalKg,1)}<small> กก.</small>`;
+    document.getElementById('dashCO2').innerHTML = `${fmt(totalKgCO2,1)}<small> กก.CO₂e</small>`;
+    document.getElementById('dashBaht').innerHTML = `${fmt(totalBaht,0)}<small> ฿</small>`;
+
+    document.getElementById('hsWeight').textContent = `${fmt(totalKg,1)} กก.`;
+    document.getElementById('hsBaht').textContent = `${fmt(totalBaht,0)} ฿`;
+    document.getElementById('hsCount').textContent = entries.length;
+  }
+
+  function renderTimeline(){
+    const tl = document.getElementById('timeline');
+    if (entries.length === 0){
+      tl.innerHTML = '<div class="empty-tl">ยังไม่มีประวัติการชั่ง — เริ่มชั่งขยะครั้งแรกได้เลย</div>';
+      return;
+    }
+    tl.innerHTML = entries.map(e => {
+      const types = (e.types || ['mixed']).map(k => WASTE_TYPES[k] || WASTE_TYPES.mixed);
+      const icons = types.map(t => t.icon).join(' ');
+      const names = types.map(t => t.name).join(', ');
+      return `
+      <div class="tl-item">
+        <div class="tl-dot" style="background:none;font-size:14px;">${icons}</div>
+        <div class="tl-main">
+          <div class="tl-w">${fmt(e.weightKg,1)} กก. <span style="font-weight:400;color:var(--ink-soft);">· ${names}</span></div>
+          <div class="tl-t">${e.time.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})} · ${fmt(e.kgco2e,2)} กก.CO₂e · EF ${fmt(e.ef,2)}</div>
+        </div>
+        <div class="tl-baht">+${fmt(e.bahtMid,0)} ฿</div>
+      </div>
+    `;}).join('');
+  }
+
+  // ---- photo OCR via Gemini Vision (client-side, direct call) ----
+  photoBtn.addEventListener('click', () => photoInput.click());
+
+  photoInput.addEventListener('change', async (ev) => {
+    const file = ev.target.files[0];
+    if (!file) return;
+    const apiKey = apiKeyInput.value.trim();
+    if (!apiKey){
+      ocrStatus.textContent = 'ใส่ Gemini API key ในช่อง "ตั้งค่าการอ่านรูปภาพ" ก่อน เพื่ออ่านตัวเลขจากรูปอัตโนมัติ';
+      ocrStatus.classList.add('err');
+      return;
+    }
+    ocrStatus.classList.remove('err');
+    ocrStatus.textContent = 'กำลังอ่านตัวเลขจากรูป...';
+
+    try{
+      const base64 = await fileToBase64(file);
+      const body = {
+        contents: [{
+          parts: [
+            {text: "อ่านตัวเลขน้ำหนัก (กิโลกรัม) ที่แสดงบนหน้าจอตาชั่งในรูปนี้ ตอบกลับเป็นตัวเลขอย่างเดียว ไม่มีหน่วยหรือข้อความอื่น เช่น 3.2"},
+            {inline_data: {mime_type: file.type || 'image/jpeg', data: base64}}
+          ]
+        }]
+      };
+      const resp = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)}
+      );
+      if (!resp.ok) throw new Error('อ่านรูปไม่สำเร็จ (' + resp.status + ')');
+      const data = await resp.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      const match = text.match(/[\d.]+/);
+      if (!match) throw new Error('ไม่พบตัวเลขในรูป');
+      const w = parseFloat(match[0]);
+      weightInput.value = w.toFixed(1);
+      syncLed();
+      ocrStatus.textContent = `อ่านได้ ${w.toFixed(1)} กก. — ตรวจสอบแล้วกดชั่งเลย`;
+    }catch(err){
+      ocrStatus.textContent = 'อ่านรูปไม่สำเร็จ: ' + err.message + ' — พิมพ์น้ำหนักเองได้เลย';
+      ocrStatus.classList.add('err');
+    }finally{
+      photoInput.value = '';
+    }
+  });
+
+  function fileToBase64(file){
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(',')[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  syncLed();
+})();
+</script>
+
+</body>
+</html>
